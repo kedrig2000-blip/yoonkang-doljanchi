@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>권윤강의 첫 번째 생일파티에 초대합니다</title>
+  <!-- Open Graph 공유 미리보기 -->
+  <meta property="og:title" content="권윤강의 첫 번째 생일파티에 초대합니다 🎂" />
+  <meta property="og:description" content="2027년 01월 01일 (금) 오전 11시 30분 · 마들렌 패밀리 뷔페레스토랑 | 돌잡이 예측 이벤트에 참여해 주세요!" />
+  <meta property="og:image" content="SHW_0595.jpg" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Jua (제목) & Gowun Dodum (본문) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            creamBg: '#FFFDF8',
+            peachSoft: '#FFECE2',
+            peachDeep: '#FF7E67',
+            butterSoft: '#FFF6D6',
+            butterDeep: '#F4B43A',
+            skySoft: '#EAF5FF',
+            skyDeep: '#569EE8',
+            mintSoft: '#E8F7F0',
+            mintDeep: '#42AA7E',
+            chocoDark: '#3E3028',
+            chocoMuted: '#736156',
+          },
+          fontFamily: {
+            cute: ['"Jua"', 'sans-serif'],
+            sans: ['"Gowun Dodum"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+          },
+          boxShadow: {
+            bubbly: '0 14px 32px -8px rgba(255, 126, 103, 0.2)',
+            card: '0 8px 22px -6px rgba(62, 48, 40, 0.08)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    html {
+      font-size: 18px; /* 어르신도 보기 편안한 기본 글꼴 크기 */
+      word-break: keep-all; /* 단어 중간 줄바꿈 방지 */
+      overflow-wrap: break-word;
+    }
+
+    body {
+      background-color: #FFF4EC;
+      background-image: radial-gradient(#FFD6C4 1.6px, transparent 1.6px);
+      background-size: 24px 24px;
+      color: #3E3028;
+      font-family: 'Gowun Dodum', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      line-height: 1.65;
+    }
+
+    .cute-container {
+      background-color: #FFFDF8;
+    }
+
+    /* 상단 삼각 파티 가랜드 */
+    .garland-flag {
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+    }
+
+    @keyframes popIn {
+      from {
+        opacity: 0;
+        transform: scale(0.97) translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    .animate-pop {
+      animation: popIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* 축하 꽃가루 캔버스 */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 60;
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #FFD2BF;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex justify-center">
+
+  <!-- 축하 꽃가루 캔버스 -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- 토스트 알림 메시지 -->
+  <div id="toast" class="fixed top-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 transform -translate-y-2 w-[90%] max-w-[420px] flex justify-center">
+    <div class="bg-chocoDark/95 backdrop-blur-md text-white text-base font-medium px-5 py-3.5 rounded-full shadow-xl flex items-center gap-2.5 text-center">
+      <span class="text-lg shrink-0">🎈</span>
+      <span id="toast-text" class="leading-snug">알림 메시지</span>
+    </div>
+  </div>
+
+  <!-- 메인 모바일 컨테이너 -->
+  <main class="w-full max-w-[480px] cute-container min-h-screen shadow-2xl relative pb-28 overflow-x-hidden">
+
+    <!-- 상단 파스텔 컬러 바 & 삼각 파티 가랜드 -->
+    <div class="w-full h-2.5 bg-gradient-to-r from-peachDeep via-butterDeep to-skyDeep"></div>
+    <div class="w-full flex justify-between px-2 pt-0 select-none" aria-hidden="true">
+      <div class="w-7 h-5 garland-flag bg-peachDeep/85"></div>
+      <div class="w-7 h-5 garland-flag bg-butterDeep/90"></div>
+      <div class="w-7 h-5 garland-flag bg-skyDeep/85"></div>
+      <div class="w-7 h-5 garland-flag bg-mintDeep/85"></div>
+      <div class="w-7 h-5 garland-flag bg-peachDeep/85"></div>
+      <div class="w-7 h-5 garland-flag bg-butterDeep/90"></div>
+      <div class="w-7 h-5 garland-flag bg-skyDeep/85"></div>
+      <div class="w-7 h-5 garland-flag bg-mintDeep/85"></div>
+      <div class="w-7 h-5 garland-flag bg-peachDeep/85"></div>
+      <div class="w-7 h-5 garland-flag bg-butterDeep/90"></div>
+    </div>
+
+    <!-- 1. 히어로 & 메인 인사말 섹션 -->
+    <section class="relative px-5 pt-6 pb-8 text-center animate-pop">
+      <!-- 상단 배지 -->
+      <div class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-butterSoft border border-butterDeep/40 text-chocoDark text-sm font-cute tracking-wide mb-3 shadow-2xs">
+        <span>🎂 HAPPY 1ST BIRTHDAY</span>
+      </div>
+
+      <!-- 메인 타이틀 -->
+      <h1 class="font-cute text-[32px] sm:text-[36px] text-chocoDark leading-snug mb-2">
+        <span class="inline-block text-peachDeep">권윤강</span><span class="inline-block">의</span><br />
+        <span class="inline-block">첫 번째 생일에</span> <span class="inline-block">초대합니다</span>
+      </h1>
+
+      <p class="inline-block px-4 py-1.5 rounded-full bg-peachSoft/80 text-base text-chocoDark font-bold mt-1 mb-6">
+        <span class="inline-block">2027년 01월 01일 (금)</span> <span class="inline-block">오전 11시 30분</span>
+      </p>
+
+      <!-- 메인 아기 사진 카드 (세로형 2:3 비율, 최대 너비 380px, 스티커/업로드 버튼 없음) -->
+      <div class="mx-auto w-full max-w-[380px] rounded-[28px] overflow-hidden shadow-bubbly border-4 border-white bg-peachSoft/40">
+        <img
+          id="hero-photo"
+          src="SHW_0595.jpg"
+          alt="권윤강 첫 번째 생일 한복 사진"
+          class="w-full aspect-[2/3] object-cover object-center"
+          onerror="this.onerror=null; this.src='https://placehold.co/600x900/FFECE2/3E3028?text=SHW_0595.jpg+%EA%B6%8C%EC%9C%A4%EA%B0%95';"
+        />
+      </div>
+
+      <!-- 초대 인사말 카드 -->
+      <div class="mt-8 bg-white rounded-[28px] px-5 py-7 border-2 border-peachSoft shadow-card">
+        <div class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-peachSoft text-peachDeep font-cute text-base mb-4">
+          <span>💌 소중한 분들을 초대합니다</span>
+        </div>
+
+        <div class="text-[18px] leading-[1.85] text-chocoDark space-y-4">
+          <p>
+            <span class="inline-block">열 달의 설렘으로 만난</span> <span class="inline-block">작은 생명이</span><br />
+            <span class="inline-block">어느덧 첫 번째 생일을</span> <span class="inline-block">맞이했습니다.</span>
+          </p>
+          <p>
+            <span class="inline-block">일 년 동안 보내주신</span> <span class="inline-block">따뜻한 사랑 덕분에</span><br />
+            <span class="inline-block">매일 건강하고 밝게</span> <span class="inline-block">자랄 수 있었습니다.</span>
+          </p>
+          <p>
+            <span class="inline-block">바쁘신 걸음이지만</span> <span class="inline-block">함께 자리하시어</span><br />
+            <span class="inline-block">아이의 앞날을 따뜻하게</span> <span class="inline-block font-bold text-peachDeep">축하해 주세요.</span>
+          </p>
+        </div>
+
+        <div class="mt-6 pt-5 border-t border-dashed border-peachSoft flex flex-wrap items-center justify-center gap-2 text-lg font-cute text-chocoDark">
+          <span class="inline-block">아빠 <strong class="text-skyDeep font-normal">권태구</strong></span>
+          <span class="text-peachDeep">·</span>
+          <span class="inline-block">엄마 <strong class="text-peachDeep font-normal">서은지</strong></span>
+          <span class="text-chocoMuted text-sm font-sans ml-0.5">올림</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. 돌잔치 일시 및 장소 안내 섹션 -->
+    <section class="px-5 py-8 bg-skySoft/45 border-y-2 border-dashed border-skyDeep/25">
+      <div class="text-center mb-5">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-white text-skyDeep font-cute text-sm shadow-2xs mb-1.5">🗓️ 언제, 어디서 만나요?</span>
+        <h2 class="font-cute text-[26px] text-chocoDark">돌잔치 오시는 길</h2>
+      </div>
+
+      <div class="bg-white rounded-[28px] p-5 shadow-card border-2 border-skySoft">
+        <!-- 날짜 카드 -->
+        <div class="flex items-center justify-between gap-3 bg-butterSoft/70 rounded-2xl p-4 mb-5">
+          <div>
+            <p class="text-sm text-chocoMuted font-bold">잔치 날짜 및 시간</p>
+            <p class="font-cute text-xl text-chocoDark mt-0.5">
+              <span class="inline-block">2027년 01월 01일</span> <span class="inline-block">(금)</span>
+            </p>
+            <p class="text-base text-peachDeep font-bold mt-0.5">오전 11시 30분</p>
+          </div>
+          <div class="w-16 h-16 rounded-2xl bg-white border-2 border-butterDeep/50 flex flex-col items-center justify-center shrink-0 shadow-2xs">
+            <span class="text-xs font-cute text-peachDeep">1월</span>
+            <span class="font-cute text-2xl text-chocoDark leading-none mt-0.5">1</span>
+          </div>
+        </div>
+
+        <!-- 장소 및 주차 상세 -->
+        <div class="space-y-4 px-1">
+          <div class="flex items-start gap-3">
+            <div class="w-10 h-10 rounded-2xl bg-peachSoft flex items-center justify-center shrink-0 text-lg mt-0.5">
+              🏠
+            </div>
+            <div class="flex-1">
+              <p class="font-cute text-xl text-chocoDark leading-snug">
+                <span class="inline-block">마들렌 패밀리</span> <span class="inline-block">뷔페레스토랑</span>
+              </p>
+              <p id="disp-address" class="text-chocoMuted text-base mt-1 leading-relaxed">
+                <span class="inline-block">충남 아산시 배방읍</span> <span class="inline-block">온천대로 2230</span>
+              </p>
+              <button
+                type="button"
+                onclick="copyAddress()"
+                class="mt-2.5 inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-creamBg hover:bg-peachSoft/60 text-sm font-bold text-chocoDark border-2 border-peachSoft transition active:scale-95"
+              >
+                <span>📋 주소 복사하기</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-3 pt-4 border-t border-dashed border-skySoft">
+            <div class="w-10 h-10 rounded-2xl bg-mintSoft flex items-center justify-center shrink-0 text-lg">
+              🚗
+            </div>
+            <div>
+              <p class="font-bold text-chocoDark text-base">주차 안내</p>
+              <p class="text-chocoMuted text-base mt-0.5">주차 무료</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 네이버지도 · 카카오맵 · 티맵 바로가기 버튼 -->
+        <div class="grid grid-cols-3 gap-2 mt-6 pt-5 border-t border-skySoft">
+          <a
+            href="https://map.naver.com/v5/search/%EB%A7%88%EB%93%A4%EB%A0%8C%20%ED%8C%A8%EB%B0%80%EB%A6%AC%20%EB%B7%94%ED%8E%98%EB%A0%88%EC%8A%A4%ED%86%A0%EB%9E%91%20%EC%B6%A9%EB%82%A8%20%EC%95%84%EC%82%B0%EC%8B%9C%20%EB%B0%B0%EB%B0%A9%EC%9D%8D%20%EC%98%A8%EC%B2%9C%EB%8C%80%EB%A1%9C%202230"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="flex items-center justify-center gap-1.5 py-3.5 px-2 rounded-2xl bg-[#03C75A]/15 hover:bg-[#03C75A]/25 text-[#028A3E] font-bold text-sm transition active:scale-95"
+          >
+            <span class="w-2.5 h-2.5 rounded-full bg-[#03C75A] shrink-0"></span>
+            <span>네이버지도</span>
+          </a>
+          <a
+            href="https://map.kakao.com/link/search/%EB%A7%88%EB%93%A4%EB%A0%8C%20%ED%8C%A8%EB%B0%80%EB%A6%AC%20%EB%B7%94%ED%8E%98%EB%A0%88%EC%8A%A4%ED%86%A0%EB%9E%91"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="flex items-center justify-center gap-1.5 py-3.5 px-2 rounded-2xl bg-[#FEE500]/55 hover:bg-[#FEE500]/75 text-[#3C1E1E] font-bold text-sm transition active:scale-95"
+          >
+            <span class="w-2.5 h-2.5 rounded-full bg-[#D9B600] shrink-0"></span>
+            <span>카카오맵</span>
+          </a>
+          <a
+            href="https://tmap.life/search?query=%EC%B6%A9%EB%82%A8%20%EC%95%84%EC%82%B0%EC%8B%9C%20%EB%B0%B0%EB%B0%A9%EC%9D%8D%20%EC%98%A8%EC%B2%9C%EB%8C%80%EB%A1%9C%202230"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="flex items-center justify-center gap-1.5 py-3.5 px-2 rounded-2xl bg-[#3665F3]/12 hover:bg-[#3665F3]/20 text-[#234BC5] font-bold text-sm transition active:scale-95"
+          >
+            <span class="w-2.5 h-2.5 rounded-full bg-[#3665F3] shrink-0"></span>
+            <span>티맵</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- 담백한 하단 디데이 텍스트 (배경 박스 및 장식 없음) -->
+      <p id="dday-plain-text" class="text-center text-base text-chocoMuted mt-6 font-medium tracking-tight">
+        윤강이 생일파티까지 계산 중...
+      </p>
+    </section>
+
+    <!-- 3. 돌잡이 예측 이벤트 섹션 -->
+    <section id="doljabi-section" class="px-5 py-9">
+      <div class="text-center mb-5">
+        <span class="inline-flex items-center gap-1 px-4 py-1 rounded-full bg-peachSoft text-peachDeep font-cute text-sm mb-2">
+          <span>🎁 돌잡이 예측 EVENT</span>
+        </span>
+        <h2 class="font-cute text-[26px] text-chocoDark leading-snug">
+          <span class="inline-block text-peachDeep">윤강이</span><span class="inline-block">는</span> <span class="inline-block">무엇을 잡을까요?</span>
+        </h2>
+        <p class="text-base text-chocoMuted mt-2 leading-relaxed">
+          <span class="inline-block">예상하시는 물건을</span> <span class="inline-block">선택해 주세요!</span><br />
+          <span class="inline-block mt-1.5 px-3.5 py-1 rounded-full bg-butterSoft text-chocoDark font-bold text-sm">
+            ✨ 정답을 맞히신 모든 분들께 소정의 선물을 드려요!
+          </span>
+        </p>
+
+        <!-- 1인 1표 제한 및 수정 안내 문구 -->
+        <p class="mt-3 text-sm text-peachDeep font-bold bg-peachSoft/50 rounded-2xl px-3.5 py-2.5 leading-snug">
+          ※ 1인 1개만 선택 가능하며, 이미 투표하신 경우 같은 성함으로 다시 선택하시면 수정됩니다.
+        </p>
+      </div>
+
+      <!-- 6가지 돌잡이 물건 선택 그리드 -->
+      <div id="doljabi-grid" class="grid grid-cols-2 gap-3 mb-6">
+        <!-- JS로 6개 카드 렌더링 -->
+      </div>
+
+      <!-- 투표 입력 폼 (참가자 성함 단독 입력) -->
+      <div class="bg-white rounded-[28px] p-5 shadow-bubbly border-2 border-peachSoft">
+        <div class="flex items-center justify-between gap-2 mb-4 bg-creamBg px-4 py-3 rounded-2xl border border-peachSoft">
+          <span class="text-sm font-bold text-chocoDark">내가 고른 물건</span>
+          <span id="selected-item-badge" class="text-sm font-cute px-3.5 py-1 rounded-full bg-peachSoft/80 text-chocoMuted">위에서 선택해 주세요!</span>
+        </div>
+
+        <form id="doljabi-form" onsubmit="submitDoljabiVote(event)" class="space-y-4">
+          <div>
+            <label for="voter-name" class="block text-sm font-bold text-chocoDark mb-1.5 ml-1">참가자 성함 *</label>
+            <input
+              type="text"
+              id="voter-name"
+              required
+              placeholder="성함을 입력해 주세요 (예: 홍길동)"
+              class="w-full px-4 py-3.5 rounded-2xl bg-creamBg border-2 border-peachSoft text-base focus:outline-none focus:border-peachDeep"
+            />
+          </div>
+
+          <button
+            type="submit"
+            id="vote-submit-btn"
+            class="w-full py-4 rounded-2xl bg-gradient-to-r from-peachDeep to-[#FF6A50] hover:opacity-95 text-white font-cute text-lg tracking-wide shadow-md transition active:scale-[0.98] flex items-center justify-center gap-2"
+          >
+            <span>🎯 예측 투표 완료하기</span>
+          </button>
+        </form>
+
+        <!-- 내 투표 완료 안내 배너 -->
+        <div id="my-vote-banner" class="hidden mt-4 p-4 rounded-2xl bg-mintSoft border border-mintDeep/35 text-sm text-chocoDark">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="font-cute text-base text-mintDeep">🎉 투표가 완료되었어요!</span>
+            <span id="my-vote-summary" class="font-bold bg-white px-3 py-1 rounded-full text-chocoDark text-sm"></span>
+          </div>
+          <p class="mt-1.5 text-sm text-chocoMuted leading-snug">
+            다른 물건으로 바꾸시려면 위에서 물건을 다시 고른 뒤 수정 버튼을 눌러주세요.
+          </p>
+        </div>
+      </div>
+
+      <!-- 실시간 하객 예측 현황 -->
+      <div class="mt-6 bg-white rounded-[28px] p-5 border-2 border-butterSoft shadow-card">
+        <div class="flex items-center justify-between gap-2 mb-4">
+          <div class="flex items-center gap-1.5">
+            <h3 class="font-cute text-lg text-chocoDark">📊 실시간 하객 예측 현황</h3>
+            <span id="sync-indicator" class="text-xs text-chocoMuted" title="실시간 동기화 상태"></span>
+          </div>
+          <span class="text-sm px-3 py-1 rounded-full bg-butterSoft text-chocoDark font-bold shrink-0">
+            총 <span id="total-votes-count" class="text-peachDeep">0</span>명 참여 중
+          </span>
+        </div>
+
+        <div id="vote-results-bars" class="space-y-3.5">
+          <!-- JS로 막대 그래프 렌더링 -->
+        </div>
+      </div>
+
+      <!-- 초대장 공유하기 버튼 -->
+      <div class="mt-8 text-center">
+        <button
+          type="button"
+          onclick="shareInvitation()"
+          class="w-full py-4 rounded-2xl bg-chocoDark text-white font-cute text-lg shadow-md hover:bg-chocoDark/90 transition active:scale-[0.98] flex items-center justify-center gap-2"
+        >
+          <span>💌 모바일 초대장 공유하기</span>
+        </button>
+        <p class="text-sm text-chocoMuted mt-4">
+          <span class="inline-block">귀한 발걸음으로 함께해 주셔서</span> <span class="inline-block">진심으로 감사드립니다 🌷</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- 하단 플로팅 관리 버튼 ([🎁 전체 정답자 확인] 단독 배치) -->
+    <div class="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 w-full max-w-[460px] px-4 flex justify-end pointer-events-none">
+      <button
+        type="button"
+        onclick="openAdminModal()"
+        class="pointer-events-auto shadow-xl bg-white/95 backdrop-blur border-2 border-peachDeep/50 text-chocoDark hover:bg-peachSoft/50 px-4 py-3 rounded-full text-sm font-bold flex items-center gap-1.5 transition active:scale-95"
+      >
+        <span>🎁 전체 정답자 확인</span>
+      </button>
+    </div>
+
+  </main>
+
+  <!-- 돌잡이 전체 정답자 확인 모달 -->
+  <div id="admin-modal" class="fixed inset-0 z-50 bg-black/55 backdrop-blur-xs hidden items-end sm:items-center justify-center">
+    <div class="bg-creamBg w-full max-w-[460px] max-h-[88vh] overflow-y-auto rounded-t-3xl sm:rounded-3xl p-6 shadow-2xl border-2 border-peachSoft">
+      <div class="flex items-center justify-between pb-3 border-b border-peachSoft mb-4">
+        <div>
+          <h3 class="font-cute text-xl text-chocoDark">🎁 돌잡이 정답자 전체 확인</h3>
+          <p class="text-sm text-chocoMuted mt-0.5">윤강이가 잡은 물건을 선택하면 정답자 명단이 표시됩니다.</p>
+        </div>
+        <button type="button" onclick="closeAdminModal()" class="w-9 h-9 rounded-full bg-peachSoft/70 text-chocoDark font-bold text-base shrink-0">✕</button>
+      </div>
+
+      <!-- 아기가 잡은 물건 선택 -> 전체 정답자 조회 -->
+      <div class="bg-white p-4 rounded-2xl border-2 border-butterSoft mb-4">
+        <label for="winning-item-select" class="block text-sm font-bold text-chocoDark mb-2">윤강이가 실제로 잡은 물건 선택:</label>
+        <div class="flex gap-2">
+          <select id="winning-item-select" onchange="showAllWinners()" class="flex-1 px-3.5 py-3 rounded-xl bg-creamBg border border-peachSoft text-base font-bold text-chocoDark">
+            <option value="청진기">🩺 청진기</option>
+            <option value="현금">💵 현금</option>
+            <option value="거울">🪞 거울</option>
+            <option value="공">⚽ 공</option>
+            <option value="판사봉">⚖️ 판사봉</option>
+            <option value="무명실">🧵 무명실</option>
+          </select>
+          <button type="button" onclick="showAllWinners()" class="px-4 py-3 rounded-xl bg-peachDeep text-white font-cute text-base shadow hover:opacity-95 shrink-0">
+            정답자 보기
+          </button>
+        </div>
+
+        <!-- 전체 정답자 명단 발표 박스 -->
+        <div id="winner-result-box" class="hidden mt-4 p-4 rounded-2xl bg-butterSoft/75 border border-butterDeep/40">
+          <div class="flex items-center justify-between gap-2 mb-2.5">
+            <p class="font-cute text-base text-chocoDark">🎉 선물 증정 대상자 (<span id="winner-count-badge" class="text-peachDeep">0</span>명)</p>
+            <button type="button" onclick="copyWinnersList()" class="text-xs font-bold text-chocoDark bg-white px-3 py-1.5 rounded-full border border-butterDeep/50">명단 복사</button>
+          </div>
+          <div id="winners-chips-list" class="flex flex-wrap gap-2">
+            <!-- 정답자 이름 칩 렌더링 -->
+          </div>
+        </div>
+      </div>
+
+      <!-- 전체 참여자 명단 -->
+      <div class="space-y-2.5">
+        <div class="flex items-center justify-between">
+          <span class="text-sm font-bold text-chocoDark">전체 투표 참여자 (<span id="admin-vote-count">0</span>명)</span>
+          <div class="flex items-center gap-3">
+            <button type="button" onclick="fetchVotesFromSheet(true)" class="text-xs text-skyDeep font-bold underline">새로고침</button>
+            <button type="button" onclick="copyAllVotesSummary()" class="text-xs text-peachDeep font-bold underline">전체 명단 복사</button>
+          </div>
+        </div>
+        <div id="admin-vote-list" class="space-y-2 max-h-52 overflow-y-auto text-sm">
+          <!-- JS 렌더링 -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // [구글 스프레드시트 실시간 연동 설정]
+    // =========================================================================
+    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxLQ8Hp_fQtnps7AjnY0CBt5bUl-vxflMdv36GOGLTqLFaQFiniPMgD8-5e3SVOAr_ytw/exec";
+
+    // 돌잔치 기준 날짜 (2027년 1월 1일)
+    const PARTY_DATE_STR = "2027-01-01";
+
+    // 6가지 돌잡이 물건 데이터
+    const DOLJABI_ITEMS = [
+      {
+        id: '청진기',
+        name: '청진기',
+        emoji: '🩺',
+        meaning: '건강하고 따뜻한 의사 선생님',
+        bgSoft: 'bg-[#E8F7F0]',
+        barColor: '#42AA7E',
+        svg: `<svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="#42AA7E" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3"/><path d="M8 15v1a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6v-4"/><circle cx="20" cy="10" r="2"/></svg>`
+      },
+      {
+        id: '현금',
+        name: '현금',
+        emoji: '💵',
+        meaning: '부자 되세요! 풍요로운 재물복',
+        bgSoft: 'bg-[#FFF6D6]',
+        barColor: '#F4B43A',
+        svg: `<svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="#DC9618" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="3"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/></svg>`
+      },
+      {
+        id: '거울',
+        name: '거울',
+        emoji: '🪞',
+        meaning: '반짝반짝 빛나는 매력과 인기',
+        bgSoft: 'bg-[#FFECE2]',
+        barColor: '#FF7E67',
+        svg: `<svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="#FF7E67" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="9.5" rx="5.5" ry="6.5"/><path d="M12 16v6"/><path d="M9.5 22h5"/><path d="M10 7l2.5-2"/></svg>`
+      },
+      {
+        id: '공',
+        name: '공',
+        emoji: '⚽',
+        meaning: '튼튼한 체력과 멋진 스포츠 스타',
+        bgSoft: 'bg-[#EAF5FF]',
+        barColor: '#569EE8',
+        svg: `<svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="#569EE8" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polygon points="12 7.5 15.8 10.3 14.3 14.8 9.7 14.8 8.2 10.3"/><path d="M12 3v4.5M20.5 9.2l-4.7 1.1M17.3 19.2l-3-4.4M6.7 19.2l3-4.4M3.5 9.2l4.7 1.1"/></svg>`
+      },
+      {
+        id: '판사봉',
+        name: '판사봉',
+        emoji: '⚖️',
+        meaning: '똑똑하고 정의로운 리더',
+        bgSoft: 'bg-[#F3ECFF]',
+        barColor: '#9575DE',
+        svg: `<svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="#9575DE" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M14 13l-8.5 8.5a2.12 2.12 0 0 1-3-3L11 10"/><path d="M16 16l6-6"/><path d="M8 8l6-6"/><path d="M9 7l8 8"/><path d="M21 11l-8-8"/></svg>`
+      },
+      {
+        id: '무명실',
+        name: '무명실',
+        emoji: '🧵',
+        meaning: '오래오래 건강하고 행복한 삶',
+        bgSoft: 'bg-[#F5EFEA]',
+        barColor: '#9E8170',
+        svg: `<svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="#9E8170" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h12"/><path d="M6 20h12"/><rect x="7" y="4" width="10" height="16" rx="1"/><path d="M7 8h10M7 12h10M7 16h10"/><path d="M17 14c2.5 0 4 1.5 4 3.5S19 21 17 21"/></svg>`
+      }
+    ];
+
+    const STORAGE_KEY_VOTES = 'yoonkang_doljabi_votes_final_v1';
+    const STORAGE_KEY_MY_VOTE = 'yoonkang_my_vote_final_v1';
+
+    let selectedDoljabiId = null;
+    let allVotes = []; // 초기 0명 상태 시작 (구글 시트 동기화 시 자동 반영)
+
+    // 담백한 디데이 계산 ("윤강이 생일파티까지 N일 남았습니다")
+    function updatePlainDday() {
+      const el = document.getElementById('dday-plain-text');
+      if (!el) return;
+      const now = new Date();
+      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const [y, m, d] = PARTY_DATE_STR.split('-').map(Number);
+      const target = new Date(y, m - 1, d);
+      const diffDays = Math.round((target - today) / (1000 * 60 * 60 * 24));
+
+      if (diffDays > 0) {
+        el.textContent = `윤강이 생일파티까지 ${diffDays}일 남았습니다`;
+      } else if (diffDays === 0) {
+        el.textContent = `오늘은 윤강이 첫 번째 생일파티 날입니다`;
+      } else {
+        el.textContent = `윤강이 첫 번째 생일파티를 함께해 주셔서 감사합니다`;
+      }
+    }
+
+    // 토스트 알림
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      const text = document.getElementById('toast-text');
+      text.textContent = msg;
+      toast.classList.remove('opacity-0', '-translate-y-2');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', '-translate-y-2');
+      }, 2800);
+    }
+
+    // 클립보드 복사 (iFrame 호환)
+    function copyRawText(text, successMsg) {
+      const tempInput = document.createElement('textarea');
+      tempInput.value = text;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg || '복사되었습니다.');
+      } catch (e) {
+        showToast('복사에 실패했습니다. 직접 선택해 복사해 주세요.');
+      }
+      document.body.removeChild(tempInput);
+    }
+
+    function copyAddress() {
+      copyRawText('충남 아산시 배방읍 온천대로 2230', '주소가 복사되었어요!');
+    }
+
+    // 6가지 돌잡이 카드 렌더링
+    function renderDoljabiCards() {
+      const grid = document.getElementById('doljabi-grid');
+      grid.innerHTML = DOLJABI_ITEMS.map(item => {
+        const isSelected = selectedDoljabiId === item.id;
+        return `
+          <button
+            type="button"
+            onclick="selectDoljabiItem('${item.id}')"
+            class="text-left p-4 rounded-[24px] transition-all duration-200 border-2 ${
+              isSelected
+                ? 'bg-white border-peachDeep ring-4 ring-peachSoft shadow-md -translate-y-0.5'
+                : 'bg-white/95 hover:bg-white border-peachSoft/80 shadow-card'
+            }"
+          >
+            <div class="flex items-center justify-between mb-2.5">
+              <div class="w-12 h-12 rounded-2xl ${item.bgSoft} flex items-center justify-center">
+                ${item.svg}
+              </div>
+              <span class="w-7 h-7 rounded-full flex items-center justify-center border-2 ${
+                isSelected ? 'bg-peachDeep border-peachDeep text-white' : 'border-peachSoft text-transparent'
+              }">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
+              </span>
+            </div>
+            <p class="font-cute text-chocoDark text-xl">${item.name}</p>
+            <p class="text-sm text-chocoMuted mt-1 leading-snug">${item.meaning}</p>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectDoljabiItem(id) {
+      selectedDoljabiId = id;
+      renderDoljabiCards();
+      const itemObj = DOLJABI_ITEMS.find(i => i.id === id);
+      const badge = document.getElementById('selected-item-badge');
+      badge.textContent = `${itemObj ? itemObj.emoji : ''} ${id}`;
+      badge.className = 'text-sm font-cute px-3.5 py-1 rounded-full bg-peachDeep text-white shadow-2xs';
+      updateSubmitButtonState();
+    }
+
+    // 기존 내 투표 기록 불러오기 (같은 기기 수정 지원)
+    function getMySavedVote() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_MY_VOTE);
+        return raw ? JSON.parse(raw) : null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function updateSubmitButtonState() {
+      const btn = document.getElementById('vote-submit-btn');
+      const nameInput = document.getElementById('voter-name').value.trim();
+      const mySaved = getMySavedVote();
+      const isDuplicateName = nameInput && allVotes.some(v => v.name.trim() === nameInput);
+
+      if ((mySaved && mySaved.name) || isDuplicateName) {
+        btn.innerHTML = '<span>🔄 예측 수정하기</span>';
+      } else {
+        btn.innerHTML = '<span>🎯 예측 투표 완료하기</span>';
+      }
+    }
+
+    // 로컬 캐시 불러오기
+    function loadLocalVotes() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY_VOTES);
+        allVotes = saved ? JSON.parse(saved) : [];
+      } catch (e) {
+        allVotes = [];
+      }
+    }
+
+    function saveLocalVotes() {
+      try {
+        localStorage.setItem(STORAGE_KEY_VOTES, JSON.stringify(allVotes));
+      } catch (e) {}
+    }
+
+    // Google Apps Script에서 전체 실시간 투표 내역 GET 동기화
+    async function fetchVotesFromSheet(showAlert = false) {
+      if (!GOOGLE_SCRIPT_URL) return;
+      const syncEl = document.getElementById('sync-indicator');
+      if (syncEl) syncEl.textContent = '↻';
+
+      try {
+        const res = await fetch(`${GOOGLE_SCRIPT_URL}?t=${Date.now()}`, {
+          method: 'GET',
+          cache: 'no-store'
+        });
+        if (!res.ok) throw new Error('Network error');
+        const data = await res.json();
+        if (data && Array.isArray(data.votes)) {
+          // 동일 성함 중복 제거(최신 1건 유지) 후 반영
+          const uniqueMap = new Map();
+          data.votes.forEach(row => {
+            const cleanName = String(row.name || '').trim();
+            const cleanItem = String(row.item || '').trim();
+            if (cleanName && cleanItem && !uniqueMap.has(cleanName)) {
+              uniqueMap.set(cleanName, {
+                name: cleanName,
+                item: cleanItem,
+                label: row.label || cleanItem,
+                timestamp: row.timestamp || ''
+              });
+            }
+          });
+          allVotes = Array.from(uniqueMap.values());
+          saveLocalVotes();
+          renderVoteStats();
+          if (!document.getElementById('admin-modal').classList.contains('hidden')) {
+            renderAdminList();
+            showAllWinners();
+          }
+          if (showAlert) showToast('최신 투표 현황을 불러왔어요!');
+        }
+      } catch (err) {
+        console.warn('구글 시트 조회 대기 중:', err);
+      } finally {
+        if (syncEl) syncEl.textContent = '';
+      }
+    }
+
+    // 현재 한국 시간 포맷 문자열
+    function formatKoreanTimestamp() {
+      const now = new Date();
+      const pad = n => String(n).padStart(2, '0');
+      return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())} ${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
+    }
+
+    // 투표 제출 및 수정 (1인 1표 제한 + 구글 시트 POST 전송)
+    async function submitDoljabiVote(e) {
+      e.preventDefault();
+      if (!selectedDoljabiId) {
+        showToast('먼저 예상하시는 돌잡이 물건을 선택해 주세요! 🎯');
+        return;
+      }
+
+      const name = document.getElementById('voter-name').value.trim();
+      if (!name) {
+        showToast('참가자 성함을 입력해 주세요.');
+        return;
+      }
+
+      const itemObj = DOLJABI_ITEMS.find(i => i.id === selectedDoljabiId);
+      const itemLabel = itemObj ? `${itemObj.emoji} ${itemObj.name}` : selectedDoljabiId;
+      const timestamp = formatKoreanTimestamp();
+      const mySaved = getMySavedVote();
+      const prevName = mySaved && mySaved.name ? mySaved.name.trim() : '';
+
+      // 1인 1표 처리: 기존 동일 성함 또는 이전 기기 투표 내역 찾아 덮어쓰기
+      const existingIdx = allVotes.findIndex(v => v.name === name || (prevName && v.name === prevName));
+      const isEdit = existingIdx >= 0;
+
+      const newEntry = {
+        name,
+        item: selectedDoljabiId,
+        label: itemLabel,
+        timestamp
+      };
+
+      if (isEdit) {
+        allVotes[existingIdx] = newEntry;
+      } else {
+        allVotes.unshift(newEntry);
+      }
+
+      saveLocalVotes();
+      localStorage.setItem(STORAGE_KEY_MY_VOTE, JSON.stringify({ name, item: selectedDoljabiId }));
+
+      // UI 즉시 갱신 및 축하 꽃가루 실행
+      renderVoteStats();
+      updateSubmitButtonState();
+      launchConfetti();
+
+      const banner = document.getElementById('my-vote-banner');
+      const summary = document.getElementById('my-vote-summary');
+      banner.classList.remove('hidden');
+      summary.textContent = `${name}님 → ${itemLabel}`;
+
+      if (isEdit) {
+        showToast(`${name}님의 예측이 '${selectedDoljabiId}'(으)로 수정되었어요! 🎉`);
+      } else {
+        showToast(`${name}님의 '${selectedDoljabiId}' 예측 완료! 정답 시 선물을 드려요 🎁`);
+      }
+
+      // Google Apps Script 웹 앱으로 POST 전송 (시트명 '투표현황': 참가자성함, 선택물건, 표시라벨, 제출일시)
+      if (GOOGLE_SCRIPT_URL) {
+        try {
+          await fetch(GOOGLE_SCRIPT_URL, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: {
+              'Content-Type': 'text/plain;charset=utf-8'
+            },
+            body: JSON.stringify({
+              name: name,
+              prevName: prevName,
+              itemId: selectedDoljabiId,
+              itemLabel: itemLabel,
+              timestamp: timestamp
+            })
+          });
+          // 시트 기록 반영 후 전체 현황 다시 동기화
+          setTimeout(() => fetchVotesFromSheet(false), 1200);
+        } catch (err) {
+          console.error('구글 시트 전송 오류:', err);
+        }
+      }
+    }
+
+    // 실시간 투표 현황 막대 그래프 렌더링
+    function renderVoteStats() {
+      const total = allVotes.length;
+      document.getElementById('total-votes-count').textContent = total;
+
+      const barsContainer = document.getElementById('vote-results-bars');
+      barsContainer.innerHTML = DOLJABI_ITEMS.map(item => {
+        const count = allVotes.filter(v => v.item === item.id).length;
+        const pct = total > 0 ? Math.round((count / total) * 100) : 0;
+        return `
+          <div>
+            <div class="flex justify-between text-base mb-1">
+              <span class="font-bold text-chocoDark">${item.emoji} ${item.name}</span>
+              <span class="text-chocoMuted"><strong class="text-chocoDark">${count}표</strong> (${pct}%)</span>
+            </div>
+            <div class="w-full h-3.5 rounded-full bg-creamBg border border-peachSoft/80 overflow-hidden">
+              <div class="h-full rounded-full transition-all duration-500" style="width: ${pct}%; background-color: ${item.barColor};"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+
+    // 초대장 공유하기
+    function shareInvitation() {
+      const shareText = `🎂 [권윤강 첫 번째 생일파티 초대장]\n일시: 2027년 01월 01일 (금) 오전 11시 30분\n장소: 마들렌 패밀리 뷔페레스토랑 (충남 아산시 배방읍 온천대로 2230)\n돌잡이 예측 이벤트에 참여하고 선물 받아가세요!`;
+
+      if (navigator.share && window.location.protocol.startsWith('http')) {
+        navigator.share({
+          title: '권윤강의 첫 번째 생일파티에 초대합니다 🎂',
+          text: shareText,
+          url: window.location.href
+        }).catch(() => copyRawText(shareText + '\n' + window.location.href, '초대장 문구와 링크가 복사되었어요!'));
+      } else {
+        copyRawText(shareText, '초대장 안내 문구가 복사되었어요. 카카오톡에 붙여넣기 해보세요!');
+      }
+    }
+
+    // 전체 정답자 확인 모달 제어
+    function openAdminModal() {
+      renderAdminList();
+      showAllWinners();
+      const modal = document.getElementById('admin-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      fetchVotesFromSheet(false);
+    }
+
+    function closeAdminModal() {
+      const modal = document.getElementById('admin-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function renderAdminList() {
+      document.getElementById('admin-vote-count').textContent = allVotes.length;
+      const listEl = document.getElementById('admin-vote-list');
+      if (allVotes.length === 0) {
+        listEl.innerHTML = `<p class="text-center text-chocoMuted py-4">아직 투표한 참여자가 없습니다.</p>`;
+        return;
+      }
+      listEl.innerHTML = allVotes.map(v => `
+        <div class="px-4 py-2.5 rounded-2xl bg-white border border-peachSoft flex items-center justify-between">
+          <span class="font-bold text-chocoDark text-base">${escapeHtml(v.name)}</span>
+          <span class="px-3 py-1 rounded-full bg-peachSoft/80 font-cute text-peachDeep text-sm">${escapeHtml(v.item)}</span>
+        </div>
+      `).join('');
+    }
+
+    function showAllWinners() {
+      const winningItem = document.getElementById('winning-item-select').value;
+      const winners = allVotes.filter(v => v.item === winningItem);
+      const box = document.getElementById('winner-result-box');
+      const countBadge = document.getElementById('winner-count-badge');
+      const chipsList = document.getElementById('winners-chips-list');
+
+      box.classList.remove('hidden');
+      countBadge.textContent = winners.length;
+
+      if (winners.length === 0) {
+        chipsList.innerHTML = `<p class="text-sm text-chocoMuted py-1">'${winningItem}'을(를) 선택한 분이 아직 없습니다.</p>`;
+        return;
+      }
+
+      chipsList.innerHTML = winners.map(w => `
+        <span class="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full bg-white border border-butterDeep/50 text-sm font-bold text-chocoDark shadow-2xs">
+          🎁 ${escapeHtml(w.name)}
+        </span>
+      `).join('');
+    }
+
+    function copyWinnersList() {
+      const winningItem = document.getElementById('winning-item-select').value;
+      const winners = allVotes.filter(v => v.item === winningItem);
+      if (winners.length === 0) {
+        showToast('복사할 정답자가 없습니다.');
+        return;
+      }
+      const text = `[윤강이 돌잡이 '${winningItem}' 정답자 명단 - 총 ${winners.length}명]\n` +
+        winners.map((w, i) => `${i + 1}. ${w.name}`).join('\n');
+      copyRawText(text, '정답자 전체 명단이 복사되었어요!');
+    }
+
+    function copyAllVotesSummary() {
+      if (allVotes.length === 0) {
+        showToast('복사할 참여자 명단이 없습니다.');
+        return;
+      }
+      const lines = allVotes.map((v, i) => `${i + 1}. ${v.name} - [${v.item}]`);
+      copyRawText(`[윤강이 돌잡이 예측 전체 참여자 총 ${allVotes.length}명]\n` + lines.join('\n'), '전체 참여자 명단이 복사되었어요!');
+    }
+
+    // 축하 꽃가루 애니메이션
+    function launchConfetti() {
+      const canvas = document.getElementById('confetti-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const colors = ['#FF7E67', '#F4B43A', '#569EE8', '#42AA7E', '#FF9EC7', '#B388EB'];
+      const particles = Array.from({ length: 75 }, () => ({
+        x: Math.random() * canvas.width,
+        y: -20 - Math.random() * 120,
+        size: 7 + Math.random() * 7,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        vx: (Math.random() - 0.5) * 4,
+        vy: 3 + Math.random() * 4,
+        rot: Math.random() * 360,
+        vRot: (Math.random() - 0.5) * 10
+      }));
+
+      let frame = 0;
+      function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        particles.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += p.vRot;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.rot * Math.PI) / 180);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
+          ctx.restore();
+        });
+        frame++;
+        if (frame < 130) {
+          requestAnimationFrame(animate);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+      }
+      animate();
+    }
+
+    // 초기 실행
+    window.addEventListener('DOMContentLoaded', () => {
+      updatePlainDday();
+      loadLocalVotes();
+      renderDoljabiCards();
+      renderVoteStats();
+
+      // 이전 기기 투표 기록 복원
+      const mySaved = getMySavedVote();
+      if (mySaved && mySaved.name) {
+        document.getElementById('voter-name').value = mySaved.name;
+        if (mySaved.item) {
+          selectDoljabiItem(mySaved.item);
+        }
+        const itemObj = DOLJABI_ITEMS.find(i => i.id === mySaved.item);
+        const label = itemObj ? `${itemObj.emoji} ${itemObj.name}` : mySaved.item;
+        document.getElementById('my-vote-banner').classList.remove('hidden');
+        document.getElementById('my-vote-summary').textContent = `${mySaved.name}님 → ${label}`;
+      }
+
+      document.getElementById('voter-name').addEventListener('input', updateSubmitButtonState);
+
+      // 구글 스프레드시트 실시간 동기화
+      fetchVotesFromSheet(false);
+    });
+  </script>
+</body>
+</html>
